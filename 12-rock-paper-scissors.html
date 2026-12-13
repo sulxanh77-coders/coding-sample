@@ -87,12 +87,23 @@
         };
       }
         */
-       function autoplay() {
-        setInterval(function() {
-          const playerMove = pickComputerMove()
-          playGame(playerMove)
-        }, 1000)
-       }
+       let isAutoPlaying = false;
+let intervalid;
+
+function autoplay() {
+  if (!isAutoPlaying) {
+    intervalid = setInterval(function() {
+      const playerMove = pickComputerMove();
+      playGame(playerMove);
+    }, 1000);
+
+    isAutoPlaying = true;
+
+  } else {
+    clearInterval(intervalid);
+    isAutoPlaying = false;
+  }
+}
     function playGame(playerMove) {
       const computerMove = pickComputerMove()
     let result = ''
