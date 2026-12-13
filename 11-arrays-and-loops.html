@@ -64,16 +64,37 @@
       }
       console.log(numsdoubled)
       */
-     const array1 = [1, 2, 3]
-     for(let i=0; i<=10; i++) {
-      if(i === 3){
-        continue
+     /*
+      for(let i=0; i<=10; i++) {
+        if(i % 3 === 0) {
+          continue;
+        }
+        console.log(i)
+        if(i === 8) {
+          break;
+        }
       }
-      console.log(i)
-      if(i === 8) {
-        break;
+      console.log('the ends')
+      let i = 1;
+      while(i <= 10) {
+        if(i%3 === 0) {
+          i++
+          continue
+        }
+        console.log(i)
+         i++
       }
-     }
+         */
+      function doubleArray(nums) {
+      const numsdoubled = []
+      for(let i =0; i<nums.length; i++) {
+        const num = nums[i]
+        numsdoubled.push(num * 2)
+      }
+      return numsdoubled;
+    }
+    console.log(doubleArray([1, 1, 3]))
+    console.log(doubleArray([2, 2, 3]))
     </script>
   </body>
 </html>
