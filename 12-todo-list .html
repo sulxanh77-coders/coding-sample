@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>todo list</title>
+    <link rel="stylesheet" href="styles/11-todo-list.css">
+  </head>
+  <body>
+    <p>Todo List</p>
+    <div class="todo-input-grid">
+      <input placeholder="todo-name" class="js-name-input name-input">
+      <input type="date" class="js-date-input due-date-input">
+      <button onclick="addToDo()" class="add-todo-button">Add</button>
+    </div>
+    <div class="js-todo-list todo-grid"></div>
+
+    <script>
+      const toDoList = [
+        {
+          name: 'make dinner',
+          duedate: '2022-12-22',
+        },
+        {
+          name: 'wash dishes',
+          duedate: '2022-12-22',
+        },
+      ];
+
+      function renderTodolist() {
+        let tolistHtml = '';
+
+        toDoList.forEach(function (todoObj, index) {
+          const { name, duedate } = todoObj;
+          const html = `
+            <div>${name}</div>
+            <div>${duedate}</div>
+            <button onclick="
+              toDoList.splice(${index}, 1);
+              renderTodolist();
+            " class="delete-todo-button">Delete</button>
+          `;
+          tolistHtml += html;
+        });
+
+        document.querySelector('.js-todo-list').innerHTML = tolistHtml;
+      }
+
+      function addToDo() {
+        const inputel = document.querySelector('.js-name-input');
+        const dateinputel = document.querySelector('.js-date-input');
+        const name = inputel.value;
+        const duedate = dateinputel.value;
+
+        toDoList.push({
+          name,
+          duedate,
+        });
+
+        inputel.value = '';
+        renderTodolist();
+      }
+
+      renderTodolist();
+    </script>
+  </body>
+</html>
+
+
