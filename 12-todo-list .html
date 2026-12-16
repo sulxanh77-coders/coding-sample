@@ -11,7 +11,7 @@
     <div class="todo-input-grid">
       <input placeholder="todo-name" class="js-name-input name-input">
       <input type="date" class="js-date-input due-date-input">
-      <button onclick="addToDo()" class="add-todo-button">Add</button>
+      <button class="add-todo-button js-add-todo-button">Add</button>
     </div>
     <div class="js-todo-list todo-grid"></div>
     <script>
@@ -29,38 +29,47 @@
       function renderTodolist() {
         let tolistHtml = '';
 
-        toDoList.forEach( (todoObj, index) => {
+        toDoList.forEach((todoObj) => {
           const { name, duedate } = todoObj;
           const html = `
             <div>${name}</div>
             <div>${duedate}</div>
-            <button onclick="
-              toDoList.splice(${index}, 1);
-              renderTodolist();
-            " class="delete-todo-button">Delete</button>
+            <button class="delete-todo-button js-delete-to-button">Delete</button>
           `;
           tolistHtml += html;
         });
 
         document.querySelector('.js-todo-list').innerHTML = tolistHtml;
+
+        document.querySelectorAll('.js-delete-to-button').forEach((deleteButton, index) => {
+          deleteButton.addEventListener('click', () => {
+            toDoList.splice(index, 1);
+            renderTodolist();
+          });
+        });
       }
+
+      document.querySelector('.js-add-todo-button').addEventListener('click', () => {
+        addToDo();
+      });
+
       function addToDo() {
-        const inputel = document.querySelector('.js-name-input');
-        const dateinputel = document.querySelector('.js-date-input');
-        const name = inputel.value;
-        const duedate = dateinputel.value;
+        const inputEl = document.querySelector('.js-name-input');
+        const dateInputEl = document.querySelector('.js-date-input');
+        const name = inputEl.value;
+        const duedate = dateInputEl.value;
 
         toDoList.push({
           name,
           duedate,
         });
 
-        inputel.value = '';
+        inputEl.value = '';
         renderTodolist();
       }
+
       renderTodolist();
     </script>
   </body>
 </html>
-
 
