@@ -29,7 +29,7 @@
       function renderTodolist() {
         let tolistHtml = '';
 
-        toDoList.forEach(function (todoObj, index) {
+        toDoList.forEach( (todoObj, index) => {
           const { name, duedate } = todoObj;
           const html = `
             <div>${name}</div>

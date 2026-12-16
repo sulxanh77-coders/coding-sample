@@ -92,7 +92,7 @@ let intervalid;
 
 function autoplay() {
   if (!isAutoPlaying) {
-    intervalid = setInterval(function() {
+    intervalid = setInterval(() => {
       const playerMove = pickComputerMove();
       playGame(playerMove);
     }, 1000);
