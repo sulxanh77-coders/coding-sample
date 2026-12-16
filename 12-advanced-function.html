@@ -6,7 +6,19 @@
   <title>advanced function</title>
 </head>
 <body>
+  <button onclick="" class="js-button">
+    click
+  </button>
   <script>
+    const removeEvent = ()=>{
+    console.log('click')
+   };
+   const buttonElement = document.querySelector('.js-button')
+   buttonElement.addEventListener('click',removeEvent)
+   buttonElement.addEventListener('click',()=>{
+    console.log('click2')
+   })
+   buttonElement.removeEventListener('click',removeEvent)
     /*
     function greeting() {
       console.log('hello')
@@ -50,6 +62,7 @@
    }, 3000)
    console.log('next line')
    */
+  /*
   [
     'make dinner',
     'wash dishes',
@@ -68,7 +81,8 @@
    oneParam(2)
    const oneLine = () => 2 + 3;
    console.log(oneLine())
-   
+  */
+ 
   </script>
 </body>
 </html>
